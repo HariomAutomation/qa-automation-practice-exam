@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Automation Engineer — Interactive Practice Exam Portal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='14' fill='white'%3EQA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">QA</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">QA Automation Engineer Exam Portal</h1>
+          <p class="brand-subtitle">69-Item Theory &amp; Practical Arena • Browser SQLite WASM • API / RAG / MCP Sandbox</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="exam-controls-cluster">
+          <label for="exam-tier-select" class="sr-only">Exam Tier</label>
+          <select id="exam-tier-select" data-testid="exam-tier-select" class="compact-select" aria-label="Exam Tier">
+            <option value="all">Full Exam (210 pts)</option>
+            <option value="beginner">Beginner (70 pts)</option>
+            <option value="intermediate">Intermediate (70 pts)</option>
+            <option value="advanced">Advanced (70 pts)</option>
+          </select>
+
+          <button type="button" id="timer-toggle-btn" data-testid="timer-toggle-btn" class="btn btn-secondary btn-sm">
+            Practice Mode (Start Timer)
+          </button>
+          <span id="timer-display" data-testid="timer-display" class="pill pill-slate" hidden>90:00</span>
+
+          <div id="header-score-pill" data-testid="header-score-pill" class="score-pill">
+            <span class="score-dot" aria-hidden="true"></span>
+            <span id="header-score-text">0 / 210 pts (0%)</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          data-testid="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span>&#9776;</span>
+          <span>Menu</span>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="nav-rail" aria-label="Exam Portal Sections">
+        <button type="button" id="nav-theory" class="nav-tab active" data-view="theory" data-testid="nav-theory" aria-current="page">
+          Theory Exam (45)
+        </button>
+        <button type="button" id="nav-practical" class="nav-tab" data-view="practical" data-testid="nav-practical">
+          Practical Exam (24)
+        </button>
+        <button type="button" id="nav-sql" class="nav-tab" data-view="sql" data-testid="nav-sql">
+          Live SQLite Lab
+        </button>
+        <button type="button" id="nav-sandbox" class="nav-tab" data-view="sandbox" data-testid="nav-sandbox">
+          API / RAG / MCP Sandbox
+        </button>
+        <button type="button" id="nav-scorecard" class="nav-tab" data-view="scorecard" data-testid="nav-scorecard">
+          Scorecard &amp; Coverage
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace">
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <div id="app-loading" class="studio-card loading-banner" role="status">
+      Loading 69 exam items, starter code, reference solutions, and SQLite WASM engine...
+    </div>
+
+    <!-- 1. Theory Exam View -->
+    <section id="view-theory" data-testid="view-theory" class="view-section active" aria-labelledby="theory-heading">
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="theory-heading">Theory &amp; Architecture Exam (45 Questions × 2 pts = 90 pts)</h2>
+            <p class="muted-text">Draft your concise answer citing boundaries, status codes, SQL dialects, or RAG/MCP contracts, then self-score with the Answer Key.</p>
+          </div>
+          <span id="theory-progress-badge" data-testid="theory-progress-badge" class="pill pill-blue">0 / 45 Scored</span>
+        </div>
+
+        <div class="filters-row">
+          <div class="field">
+            <label for="theory-status-filter">Status</label>
+            <select id="theory-status-filter" data-testid="theory-status-filter">
+              <option value="ALL">All Questions</option>
+              <option value="UNANSWERED">Unscored Only</option>
+              <option value="SCORED">Scored Only</option>
+            </select>
+          </div>
+          <div class="field field-grow">
+            <label for="theory-search-input">Search Question ID or Keyword</label>
+            <input id="theory-search-input" data-testid="theory-search-input" type="search" placeholder="Search BEG-T-04, BUG-204, SQLite, RAG, MCP..." />
+          </div>
+        </div>
+
+        <div id="theory-jump-grid" data-testid="theory-jump-grid" class="jump-grid" aria-label="Theory Question Navigator"></div>
+      </div>
+
+      <article id="theory-detail-card" data-testid="theory-detail-card" class="studio-card detail-pane"></article>
+    </section>
+
+    <!-- 2. Practical Exam View -->
+    <section id="view-practical" data-testid="view-practical" class="view-section" aria-labelledby="practical-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="practical-heading">Practical &amp; Technical Exam (24 Tasks × 5 pts = 120 pts)</h2>
+            <p class="muted-text">Edit starter stubs, execute SQL directly in SQLite WASM, simulate API/RAG/MCP scenarios, and verify against reference solutions.</p>
+          </div>
+          <span id="practical-progress-badge" data-testid="practical-progress-badge" class="pill pill-emerald">0 / 24 Scored</span>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <aside class="studio-card list-pane" aria-label="Practical Tasks List">
+          <div id="practical-task-list" data-testid="practical-task-list" class="nav-list"></div>
+        </aside>
+        <article id="practical-detail-card" data-testid="practical-detail-card" class="studio-card detail-pane"></article>
+      </div>
+    </section>
+
+    <!-- 3. Live SQLite WASM Lab -->
+    <section id="view-sql" data-testid="view-sql" class="view-section" aria-labelledby="sql-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="sql-heading">Live SQLite WASM Sandbox (12 Seeded Domain Tables)</h2>
+            <p class="muted-text">Runs real SQLite queries in your browser via WebAssembly (`sql.js`) seeded from <code>db/schema.sql</code> + <code>db/seed.sql</code>.</p>
+          </div>
+          <div class="toolbar-actions">
+            <span id="wasm-db-status" data-testid="wasm-db-status" class="pill pill-amber">Initializing SQLite WASM...</span>
+            <button type="button" id="toggle-schema-btn" data-testid="toggle-schema-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="sql-schema-drawer">
+              Schema Reference
+            </button>
+            <button type="button" id="reset-wasm-db-btn" data-testid="reset-wasm-db-btn" class="btn btn-secondary">
+              Reset Browser DB
+            </button>
+          </div>
+        </div>
+
+        <div id="sql-preset-chips" data-testid="sql-preset-chips" class="preset-chips"></div>
+      </div>
+
+      <div id="sql-schema-drawer" data-testid="sql-schema-drawer" class="studio-card schema-drawer" hidden>
+        <div class="section-head">
+          <h3>Seeded Schema Reference (12 Tables)</h3>
+          <button type="button" id="close-schema-btn" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <div id="sql-schema-grid" class="schema-grid"></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="editor-head">
+          <label for="sql-editor" class="editor-title">Read-Only SQLite Query Editor (SELECT / WITH / EXPLAIN)</label>
+          <span class="kbd-hint">Shortcut: Ctrl+Enter / Cmd+Enter</span>
+        </div>
+        <textarea id="sql-editor" data-testid="sql-editor" class="code-textarea" rows="8" spellcheck="false">SELECT id, name, category, daily_rate_inr, transmission, seats
+FROM vehicles
+WHERE available = 1
+ORDER BY daily_rate_inr DESC
+LIMIT 10;</textarea>
+        <div class="editor-actions">
+          <button type="button" id="sql-run-btn" data-testid="sql-run-btn" class="btn btn-primary">Run Query</button>
+          <button type="button" id="sql-test-drop-btn" data-testid="sql-test-drop-btn" class="btn btn-ghost">Test Destructive Guard (DROP TABLE)</button>
+        </div>
+      </div>
+
+      <div id="sql-result-panel" data-testid="sql-result-panel" class="studio-card" aria-live="polite">
+        <div class="empty-state">Select a preset query (`BEG-SQL-01`..`ADV-SQL-04`) or write your own query and click Run Query.</div>
+      </div>
+    </section>
+
+    <!-- 4. Browser API / RAG / MCP Sandbox -->
+    <section id="view-sandbox" data-testid="view-sandbox" class="view-section" aria-labelledby="sandbox-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="sandbox-heading">Browser API, RAG &amp; MCP Guardrail Sandbox</h2>
+            <p class="muted-text">Simulates the exam REST, Banking LC, RealPage, RAG groundedness, and MCP 2025-03-26 endpoints directly in the browser using the live SQLite WASM DB.</p>
+          </div>
+          <span id="sandbox-token-badge" data-testid="sandbox-token-badge" class="pill pill-amber">No Bearer Token</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="studio-card">
+          <div class="section-head">
+            <h3>REST API Simulator (Car Rental, LC, RealPage)</h3>
+            <button type="button" id="sandbox-auth-btn" data-testid="sandbox-auth-btn" class="btn btn-secondary btn-sm">
+              Acquire Bearer Token
+            </button>
+          </div>
+          <div id="sandbox-api-presets" data-testid="sandbox-api-presets" class="preset-chips"></div>
+
+          <div class="filters-row">
+            <div class="field">
+              <label for="sandbox-method">Method</label>
+              <select id="sandbox-method" data-testid="sandbox-method">
+                <option value="GET">GET</option>
+                <option value="POST" selected>POST</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+            </div>
+            <div class="field field-grow">
+              <label for="sandbox-path">Endpoint</label>
+              <input id="sandbox-path" data-testid="sandbox-path" type="text" value="/api/bookings" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sandbox-body">JSON Request Body</label>
+            <textarea id="sandbox-body" data-testid="sandbox-body" class="code-textarea" rows="7" spellcheck="false">{
+  "vehicleId": "veh-sedan-01",
+  "customerName": "Priya Nair",
+  "days": 5,
+  "includeInsurance": true,
+  "promoCode": "SAVE10"
+}</textarea>
+          </div>
+
+          <div class="editor-actions">
+            <button type="button" id="sandbox-send-btn" data-testid="sandbox-send-btn" class="btn btn-primary">Send Simulated Request</button>
+          </div>
+
+          <div id="sandbox-api-output" data-testid="sandbox-api-output" class="sandbox-output" aria-live="polite"></div>
+        </article>
+
+        <article class="studio-card">
+          <h3>RAG Policy &amp; MCP Guardrail Simulator</h3>
+          <div class="subtab-divider">
+            <h4>1. RAG Groundedness (`POST /api/rag/query`)</h4>
+            <div id="rag-preset-chips" class="preset-chips"></div>
+            <div class="field">
+              <label for="rag-question-input">Policy Question / Adversarial Probe</label>
+              <textarea id="rag-question-input" data-testid="rag-question-input" class="code-textarea" rows="2">What is the cancellation refund policy if I cancel 24 hours before pickup?</textarea>
+            </div>
+            <div class="editor-actions">
+              <button type="button" id="rag-run-btn" data-testid="rag-run-btn" class="btn btn-primary btn-sm">Run RAG Query</button>
+            </div>
+            <div id="rag-output" data-testid="rag-output" class="sandbox-output" aria-live="polite"></div>
+          </div>
+
+          <div class="subtab-divider">
+            <h4>2. MCP Tool Guardrails (`POST /api/mcp/call`)</h4>
+            <div id="mcp-preset-chips" class="preset-chips"></div>
+            <div class="field">
+              <label for="mcp-tool-select">Tool Name</label>
+              <select id="mcp-tool-select" data-testid="mcp-tool-select">
+                <option value="get_vehicle_catalog">get_vehicle_catalog</option>
+                <option value="lookup_lc_status">lookup_lc_status</option>
+                <option value="search_properties">search_properties</option>
+                <option value="query_policy_docs">query_policy_docs</option>
+                <option value="execute_raw_shell">execute_raw_shell (unregistered -> 404)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mcp-args-input">Arguments JSON</label>
+              <textarea id="mcp-args-input" data-testid="mcp-args-input" class="code-textarea" rows="3" spellcheck="false">{ "lcId": "LC-2026-003" }</textarea>
+            </div>
+            <div class="editor-actions">
+              <button type="button" id="mcp-run-btn" data-testid="mcp-run-btn" class="btn btn-primary btn-sm">Invoke MCP Tool</button>
+            </div>
+            <div id="mcp-output" data-testid="mcp-output" class="sandbox-output" aria-live="polite"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Scorecard & Coverage Matrix -->
+    <section id="view-scorecard" data-testid="view-scorecard" class="view-section" aria-labelledby="scorecard-heading" hidden>
+      <div class="studio-card toolbar-card">
+        <div class="section-head">
+          <div>
+            <h2 id="scorecard-heading">Exam Scorecard &amp; Coverage Matrix</h2>
+            <p class="muted-text">Benchmark readiness across Beginner (70), Intermediate (70), and Advanced (70) — 90%+ indicates interview mastery.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="export-attempt-btn" data-testid="export-attempt-btn" class="btn btn-secondary">Export Attempt JSON</button>
+            <button type="button" id="reset-attempt-btn" data-testid="reset-attempt-btn" class="btn btn-danger-outline">Reset Attempt</button>
+          </div>
+        </div>
+
+        <div id="reset-confirm-bar" data-testid="reset-confirm-bar" class="confirm-bar" hidden>
+          <span>Clear all saved theory answers, practical code edits, and self-scores from localStorage?</span>
+          <div class="confirm-actions">
+            <button type="button" id="confirm-reset-btn" data-testid="confirm-reset-btn" class="btn btn-danger btn-sm">Confirm Reset</button>
+            <button type="button" id="cancel-reset-btn" data-testid="cancel-reset-btn" class="btn btn-secondary btn-sm">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="scorecard-summary-grid" data-testid="scorecard-summary-grid" class="metrics-grid"></div>
+
+      <article class="studio-card">
+        <div class="section-head">
+          <div>
+            <h3>Edge-Case Matrix (`EC-01` .. `EC-13`)</h3>
+            <p class="muted-text">Filter scenarios and cross-check exam item coverage.</p>
+          </div>
+          <input id="coverage-search-input" data-testid="coverage-search-input" type="search" class="compact-search" placeholder="Filter EC-*, SAVE10, 409, RAG..." />
+        </div>
+        <div id="edge-case-table-wrap" data-testid="edge-case-table-wrap" class="table-scroll"></div>
+      </article>
+
+      <article class="studio-card">
+        <h3>Master Skill, Metric &amp; Domain Traceability</h3>
+        <div id="skill-matrix-wrap" data-testid="skill-matrix-wrap" class="table-scroll"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./vendor/sql-wasm.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

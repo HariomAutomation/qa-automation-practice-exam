@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Automation Engineer Practice Portal — Multi-Domain Sandbox</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">QA</span>
+        <div>
+          <h1>QA Automation Engineer Practice Sandbox</h1>
+          <p class="subtitle">Car Rental • Banking Letter of Credit • RealPage Property • RAG &amp; MCP AI</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        data-testid="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="nav-tabs" aria-label="Domain Navigation">
+        <button type="button" class="nav-tab active" data-tab="car-rental" data-testid="nav-car-rental">
+          Car Rental
+        </button>
+        <button type="button" class="nav-tab" data-tab="banking-lc" data-testid="nav-banking-lc">
+          Banking LC
+        </button>
+        <button type="button" class="nav-tab" data-tab="realpage" data-testid="nav-realpage">
+          RealPage
+        </button>
+        <button type="button" class="nav-tab" data-tab="ai-mcp" data-testid="nav-ai-mcp">
+          AI &amp; MCP
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Domain 1: Car Rental -->
+    <section id="panel-car-rental" data-testid="panel-car-rental" class="domain-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>1. DriveFlow Vehicle Fleet</h2>
+            <span class="pill">Domain 1: Car Rental</span>
+          </div>
+          <div class="controls">
+            <div class="control-group">
+              <label for="category-filter">Category</label>
+              <select id="category-filter" data-testid="category-filter">
+                <option value="ALL">All Categories</option>
+                <option value="Sedan">Sedan</option>
+                <option value="SUV">SUV</option>
+                <option value="EV">EV</option>
+              </select>
+            </div>
+            <label class="checkbox-inline" for="available-only">
+              <input type="checkbox" id="available-only" data-testid="available-only" />
+              <span>Available only</span>
+            </label>
+          </div>
+          <div id="vehicle-list" data-testid="vehicle-list" class="item-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>2. Booking &amp; Fare Calculation</h2>
+            <span class="pill pill-info">SAVE10 = 10% Base Fare</span>
+          </div>
+          <form id="booking-form">
+            <div class="form-row">
+              <label for="customer-name">Customer Name</label>
+              <input id="customer-name" data-testid="customer-name" type="text" placeholder="Enter full name" />
+            </div>
+            <div class="form-row">
+              <label for="rental-days">Rental Days (1–30)</label>
+              <input id="rental-days" data-testid="rental-days" type="number" value="3" min="1" max="30" />
+            </div>
+            <div class="form-row">
+              <label for="promo-code">Promo Code</label>
+              <input id="promo-code" data-testid="promo-code" type="text" placeholder="Optional (try SAVE10)" />
+            </div>
+            <div class="form-row">
+              <label class="checkbox-inline" for="include-insurance">
+                <input type="checkbox" id="include-insurance" data-testid="include-insurance" checked />
+                <span>Add Zero-Depreciation Insurance (Rs. 350/day)</span>
+              </label>
+            </div>
+
+            <div class="summary-box">
+              <div>Selected Vehicle: <strong id="selected-vehicle-name" data-testid="selected-vehicle-name">None</strong></div>
+              <div>Estimated Total: <strong id="estimated-total" data-testid="estimated-total">Rs. 0</strong></div>
+            </div>
+
+            <button type="submit" id="book-btn" data-testid="book-btn" class="btn-primary">Confirm Booking</button>
+          </form>
+          <div id="booking-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domain 2: Banking Letter of Credit -->
+    <section id="panel-banking-lc" data-testid="panel-banking-lc" class="domain-panel" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Federal Bank Letter of Credit Applications</h2>
+            <div class="control-group compact">
+              <label for="lc-status-filter" class="sr-only">Filter LC Status</label>
+              <select id="lc-status-filter" data-testid="lc-status-filter">
+                <option value="ALL">All Statuses</option>
+                <option value="DRAFT">DRAFT</option>
+                <option value="SUBMITTED">SUBMITTED</option>
+                <option value="UNDER_VERIFICATION">UNDER_VERIFICATION</option>
+                <option value="AMENDED">AMENDED</option>
+                <option value="APPROVED">APPROVED</option>
+                <option value="SETTLED">SETTLED</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="lc-list" data-testid="lc-list" class="item-list"></div>
+
+          <hr class="divider" />
+          <h3>Create New LC Application</h3>
+          <form id="lc-create-form" class="form-grid">
+            <div class="form-row">
+              <label for="lc-applicant-input">Applicant Name</label>
+              <input id="lc-applicant-input" data-testid="lc-applicant-input" type="text" placeholder="e.g. Apex Exports Pvt Ltd" />
+            </div>
+            <div class="form-row">
+              <label for="lc-beneficiary-input">Beneficiary Name</label>
+              <input id="lc-beneficiary-input" data-testid="lc-beneficiary-input" type="text" placeholder="e.g. EuroParts GmbH" />
+            </div>
+            <div class="form-row">
+              <label for="lc-currency-select">Currency</label>
+              <select id="lc-currency-select" data-testid="lc-currency-select">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="INR">INR</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="lc-amount-input">Amount (Minor Units)</label>
+              <input id="lc-amount-input" data-testid="lc-amount-input" type="number" min="1" value="1500000" />
+            </div>
+            <div class="form-row">
+              <label for="lc-incoterm-select">Incoterm</label>
+              <select id="lc-incoterm-select" data-testid="lc-incoterm-select">
+                <option value="FOB">FOB</option>
+                <option value="CIF">CIF</option>
+                <option value="EXW">EXW</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="lc-expiry-input">Expiry Date</label>
+              <input id="lc-expiry-input" data-testid="lc-expiry-input" type="date" value="2027-09-30" />
+            </div>
+            <div class="form-row full-span">
+              <label class="checkbox-inline" for="lc-kyc-checkbox">
+                <input type="checkbox" id="lc-kyc-checkbox" data-testid="lc-kyc-checkbox" checked />
+                <span>KYC Verified</span>
+              </label>
+            </div>
+            <div class="full-span">
+              <button type="submit" id="lc-create-btn" data-testid="lc-create-btn" class="btn-primary">Create LC Application</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Selected LC Lifecycle &amp; Amendments</h2>
+            <span id="lc-detail-status" data-testid="lc-detail-status" class="pill">NONE</span>
+          </div>
+          <div id="lc-selected-summary" class="summary-box">
+            Select an LC row on the left to inspect status, run transitions, or submit amendments.
+          </div>
+
+          <div class="form-row">
+            <label for="lc-target-status-select">Target Status</label>
+            <div class="inline-actions">
+              <select id="lc-target-status-select" data-testid="lc-target-status-select">
+                <option value="SUBMITTED">SUBMITTED</option>
+                <option value="UNDER_VERIFICATION">UNDER_VERIFICATION</option>
+                <option value="APPROVED">APPROVED</option>
+                <option value="SETTLED">SETTLED</option>
+                <option value="REJECTED">REJECTED</option>
+              </select>
+              <button type="button" id="lc-advance-btn" data-testid="lc-advance-btn" class="btn-primary">Advance Status</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <h3>Amend LC Amount</h3>
+          <div class="form-row">
+            <label for="lc-amend-amount-input">New Amount (Minor Units)</label>
+            <input id="lc-amend-amount-input" data-testid="lc-amend-amount-input" type="number" min="1" placeholder="e.g. 2800000" />
+          </div>
+          <div class="form-row">
+            <label for="lc-amend-reason-input">Amendment Reason</label>
+            <input id="lc-amend-reason-input" data-testid="lc-amend-reason-input" type="text" placeholder="e.g. Freight surcharge adjustment" />
+          </div>
+          <button type="button" id="lc-amend-btn" data-testid="lc-amend-btn" class="btn-secondary">Submit Amendment</button>
+
+          <div id="lc-feedback" data-testid="lc-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domain 3: RealPage Property Management -->
+    <section id="panel-realpage" data-testid="panel-realpage" class="domain-panel" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Property Listings</h2>
+            <span class="pill">Domain 3: RealPage</span>
+          </div>
+          <div class="controls">
+            <div class="control-group">
+              <label for="prop-city-filter">City</label>
+              <select id="prop-city-filter" data-testid="prop-city-filter">
+                <option value="ALL">All Cities</option>
+                <option value="Noida">Noida</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Mumbai">Mumbai</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="prop-type-filter">Property Type</label>
+              <select id="prop-type-filter" data-testid="prop-type-filter">
+                <option value="ALL">All Types</option>
+                <option value="Residential">Residential</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+          </div>
+          <div id="prop-list" data-testid="prop-list" class="item-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Schedule Property Tour</h2>
+            <span class="pill pill-info">RERA Verified Required</span>
+          </div>
+          <div class="summary-box">
+            Selected Property: <strong id="selected-prop-label">None</strong>
+          </div>
+          <form id="tour-form">
+            <div class="form-row">
+              <label for="agent-select">Assign Agent</label>
+              <select id="agent-select" data-testid="agent-select"></select>
+            </div>
+            <div class="form-row">
+              <label for="prospect-name-input">Prospect Name</label>
+              <input id="prospect-name-input" data-testid="prospect-name-input" type="text" placeholder="Enter prospect full name" />
+            </div>
+            <div class="form-row">
+              <label for="tour-slot-input">Tour Slot (ISO-8601 UTC)</label>
+              <input id="tour-slot-input" data-testid="tour-slot-input" type="text" value="2026-12-22T10:00:00Z" placeholder="YYYY-MM-DDTHH:mm:ssZ" />
+            </div>
+            <button type="submit" id="schedule-tour-btn" data-testid="schedule-tour-btn" class="btn-primary">Schedule Tour</button>
+          </form>
+          <div id="schedule-feedback" data-testid="schedule-feedback" aria-live="polite"></div>
+
+          <hr class="divider" />
+          <div class="card-header">
+            <h3>Lease Ledger Summary</h3>
+            <div>Outstanding: <strong id="ledger-outstanding-total" data-testid="ledger-outstanding-total">Rs. 0</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Entry</th>
+                  <th>Tenant</th>
+                  <th>Month</th>
+                  <th>Billed</th>
+                  <th>Paid</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-rows" data-testid="ledger-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domain 4: AI RAG & MCP -->
+    <section id="panel-ai-mcp" data-testid="panel-ai-mcp" class="domain-panel" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Policy RAG Assistant</h2>
+            <span class="pill">Groundedness &amp; Guardrails</span>
+          </div>
+          <div class="form-row">
+            <label for="rag-input">Ask a Policy Question</label>
+            <div class="inline-actions">
+              <input id="rag-input" data-testid="rag-input" type="text" placeholder="Ask about SAVE10, cancellation refund, LC KYC, or RERA..." />
+              <button type="button" id="rag-submit" data-testid="rag-submit" class="btn-primary">Ask Policy AI</button>
+            </div>
+          </div>
+          <div id="rag-result" data-testid="rag-result"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Agentic MCP Tool Inspector</h2>
+            <span class="pill pill-info">Model Context Protocol</span>
+          </div>
+          <div class="form-row">
+            <label for="mcp-tool-select">Select MCP Tool</label>
+            <select id="mcp-tool-select" data-testid="mcp-tool-select">
+              <option value="get_vehicle_catalog">get_vehicle_catalog</option>
+              <option value="lookup_lc_status">lookup_lc_status</option>
+              <option value="search_properties">search_properties</option>
+              <option value="query_policy_docs">query_policy_docs</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="mcp-args-input">Tool Arguments (JSON)</label>
+            <textarea id="mcp-args-input" data-testid="mcp-args-input" rows="4">{"category": "SUV", "availableOnly": true}</textarea>
+          </div>
+          <button type="button" id="mcp-call-btn" data-testid="mcp-call-btn" class="btn-primary">Execute MCP Tool</button>
+          <pre id="mcp-result" data-testid="mcp-result" class="code-output">Select a tool and execute to inspect MCP JSON response.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

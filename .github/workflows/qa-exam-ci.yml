@@ -1,0 +1,71 @@
+name: QA Automation Engineer Practice Exam CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  qa-exam-gate:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript strict type check
+        run: npm run typecheck
+
+      - name: Reset and seed SQLite sandbox database
+        run: npm run db:reset
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run full Gate 1 verification suite
+        run: npm run verify:all
+
+      - name: Publish QA summary to GitHub Step Summary
+        if: ${{ !cancelled() }}
+        run: npm run qa:summary >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Playwright HTML Report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-html-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Deploy Live Playwright HTML Report to GitHub Pages
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./playwright-report
+          force_orphan: true
+          enable_jekyll: false
+          commit_message: "chore: publish QA exam Playwright HTML report (${{ github.run_number }})"

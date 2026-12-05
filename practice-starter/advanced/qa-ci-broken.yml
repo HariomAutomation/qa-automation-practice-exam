@@ -1,0 +1,73 @@
+# ==============================================================================
+# Exam ID: ADV-P-06 — Broken GitHub Actions QA CI Workflow (Triage & Fix Task)
+# Role: QA Automation Engineer Practice Exam (Advanced)
+#
+# Objective:
+#   Identify and fix ALL 6 intentional CI/CD defects in this workflow so it
+#   matches the production gate requirements in `.github/workflows/qa-exam-ci.yml`.
+#
+# Defects Planted in This File (Find & Fix All 6):
+#   1. Uses `npm install` instead of `npm ci` (and omits `cache: npm` on
+#      `actions/setup-node@v4`), risking non-deterministic dependency resolution.
+#   2. Missing `npm run typecheck` gate before executing Playwright tests.
+#   3. Missing `npm run db:reset` step to initialize and seed `data/exam_practice.db`.
+#   4. Installs only `firefox` (`npx playwright install firefox`) and runs
+#      `npx playwright test --project=nonexistent-project`, failing Chromium/API/AI gates.
+#   5. Broken `GITHUB_STEP_SUMMARY` step: missing `if: ${{ !cancelled() }}` and
+#      missing `npm run qa:summary >> "$GITHUB_STEP_SUMMARY"` (uses wrong filename).
+#   6. `actions/upload-artifact@v4` is missing `if: ${{ !cancelled() }}` (or
+#      `if: always()`), so failure reports/traces are never uploaded when tests fail!
+#
+# How to validate your repaired YAML:
+#   node scripts/verify-ci-and-datasets.mjs
+#   Compare with `.github/workflows/qa-exam-ci.yml` and `exam/03_advanced/ANSWER_KEY.md`.
+# ==============================================================================
+
+name: QA Automation Exam CI (Broken Starter)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  qa-gate:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # BUG 1: Missing `cache: npm` and uses `npm install` below instead of `npm ci`
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      # BUG 2: Missing `npm run typecheck` step!
+
+      # BUG 3: Missing `npm run db:reset` step!
+
+      # BUG 4: Installs Firefox instead of Chromium with deps, and runs wrong project name
+      - name: Install Playwright browsers
+        run: npx playwright install firefox
+
+      - name: Run QA Automation Exam Suite
+        run: npx playwright test --project=nonexistent-project
+
+      # BUG 5: Missing `if: ${{ !cancelled() }}` and writes to wrong variable/path instead of "$GITHUB_STEP_SUMMARY"
+      - name: Publish QA summary
+        run: npm run qa:summary > step_summary.md
+
+      # BUG 6: Missing `if: ${{ !cancelled() }}` so artifacts are skipped when tests fail!
+      - name: Upload Playwright HTML Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: playwright-report/
+          retention-days: 14

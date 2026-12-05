@@ -1,0 +1,9 @@
+caseId,scenario,vehicleId,customerName,days,includeInsurance,promoCode,paymentMethod,expectedStatus,expectedTotalInr
+CR-CSV-01,Sedan 3 days with insurance and SAVE10,veh-sedan-01,Aarav Sharma,3,true,SAVE10,UPI,201,6990
+CR-CSV-02,BUG-204 Sedan 5 days with insurance and SAVE10 on baseFare only,veh-sedan-01,Kavya Nair,5,true,SAVE10,CARD,201,11650
+CR-CSV-03,EV 2 days without insurance,veh-ev-03,Neha Verma,2,false,,CARD,201,5600
+CR-CSV-04,SUV 4 days with insurance and lowercase save10,veh-suv-02,Rohan Gupta,4,true,save10,CORP_GST,201,14360
+CR-CSV-05,Minimum 1 day boundary,veh-sedan-01,Diya Patel,1,false,,CARD,201,2200
+CR-CSV-06,Maximum 30 days boundary with insurance and SAVE10,veh-ev-03,Siddharth Rao,30,true,SAVE10,CARD,201,86100
+CR-CSV-07,Maintenance vehicle rejected 409,veh-maint-04,Ishaan Mehta,2,true,,CARD,409,0
+CR-CSV-08,Days above max 31 rejected 400,veh-sedan-01,Ishaan Mehta,31,false,,CARD,400,0

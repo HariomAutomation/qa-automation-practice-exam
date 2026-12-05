@@ -1,0 +1,104 @@
+{
+  "validCreationCases": [
+    {
+      "id": "LC-NEW-01",
+      "scenario": "Create DRAFT USD LC with KYC verified",
+      "payload": {
+        "applicantName": "Infosys Global Trade",
+        "beneficiaryName": "Siemens AG",
+        "currency": "USD",
+        "amountMinor": 3200000,
+        "tolerancePct": 5.0,
+        "incoterm": "CIF",
+        "expiryDate": "2027-10-15",
+        "kycVerified": true,
+        "status": "DRAFT"
+      },
+      "expectedStatus": 201
+    },
+    {
+      "id": "LC-NEW-02",
+      "scenario": "Create SUBMITTED EUR LC with KYC pending",
+      "payload": {
+        "applicantName": "Tata AutoComp",
+        "beneficiaryName": "Bosch Mobility GmbH",
+        "currency": "EUR",
+        "amountMinor": 1950000,
+        "tolerancePct": 2.5,
+        "incoterm": "FOB",
+        "expiryDate": "2027-11-30",
+        "kycVerified": false,
+        "status": "SUBMITTED"
+      },
+      "expectedStatus": 201
+    }
+  ],
+  "lifecycleCases": [
+    {
+      "id": "LC-FLOW-01",
+      "scenario": "Full happy path DRAFT -> SUBMITTED -> UNDER_VERIFICATION -> APPROVED -> SETTLED (KYC=true)",
+      "steps": [
+        { "action": "transition", "targetStatus": "SUBMITTED", "expectedStatus": 200 },
+        { "action": "transition", "targetStatus": "UNDER_VERIFICATION", "expectedStatus": 200 },
+        { "action": "transition", "targetStatus": "APPROVED", "expectedStatus": 200 },
+        { "action": "transition", "targetStatus": "SETTLED", "expectedStatus": 200 }
+      ]
+    },
+    {
+      "id": "LC-FLOW-02",
+      "scenario": "KYC gate blocks transition to APPROVED on LC-2026-002 (kycVerified=false)",
+      "lcId": "LC-2026-002",
+      "targetStatus": "APPROVED",
+      "expectedStatus": 409,
+      "expectedErrorContains": "KYC verification required"
+    },
+    {
+      "id": "LC-FLOW-03",
+      "scenario": "Amendment increments version and sets status to AMENDED",
+      "lcId": "LC-2026-001",
+      "newAmountMinor": 2750000,
+      "reason": "Port handling surcharge revision",
+      "expectedStatus": 200,
+      "expectedLcStatus": "AMENDED"
+    },
+    {
+      "id": "LC-FLOW-04",
+      "scenario": "Settled LC-2026-004 cannot be amended (409 Conflict)",
+      "lcId": "LC-2026-004",
+      "newAmountMinor": 130000000,
+      "reason": "Post-settlement adjustment",
+      "expectedStatus": 409,
+      "expectedErrorContains": "SETTLED"
+    }
+  ],
+  "invalidCreationCases": [
+    {
+      "id": "LC-ERR-01",
+      "scenario": "Zero minor amount rejected with 400",
+      "payload": {
+        "applicantName": "Bad Amount Corp",
+        "beneficiaryName": "Vendor Ltd",
+        "currency": "USD",
+        "amountMinor": 0,
+        "incoterm": "FOB",
+        "expiryDate": "2027-10-01",
+        "kycVerified": true
+      },
+      "expectedStatus": 400
+    },
+    {
+      "id": "LC-ERR-02",
+      "scenario": "Unsupported currency GBP rejected with 400",
+      "payload": {
+        "applicantName": "Bad Currency Corp",
+        "beneficiaryName": "Vendor Ltd",
+        "currency": "GBP",
+        "amountMinor": 100000,
+        "incoterm": "CIF",
+        "expiryDate": "2027-10-01",
+        "kycVerified": true
+      },
+      "expectedStatus": 400
+    }
+  ]
+}

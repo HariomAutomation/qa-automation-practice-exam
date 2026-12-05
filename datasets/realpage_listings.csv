@@ -1,0 +1,6 @@
+caseId,scenario,city,propertyType,maxRent,expectedPropertyIds,propertyId,agentId,prospectName,slotIso,expectedScheduleStatus
+RP-01,Noida Residential search,Noida,Residential,40000,PROP-101,PROP-101,AGT-01,Ritika Sharma,2026-12-25T10:00:00Z,201
+RP-02,Bengaluru Commercial search,Bengaluru,Commercial,100000,PROP-104,PROP-104,AGT-02,Manish Kulkarni,2026-12-25T11:30:00Z,201
+RP-03,Unverified RERA agent AGT-03 rejected 409,Noida,Commercial,70000,PROP-102,PROP-102,AGT-03,Devika Sen,2026-12-26T15:00:00Z,409
+RP-04,Duplicate tour slot on PROP-101 rejected 409,Noida,Residential,30000,PROP-101,PROP-101,AGT-01,Ankit Joshi,2026-12-20T10:00:00Z,409
+RP-05,Unknown property ID rejected 404,Mumbai,Residential,60000,PROP-105,PROP-999,AGT-01,Nikhil Verma,2026-12-27T12:00:00Z,404

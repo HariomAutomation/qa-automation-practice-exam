@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "QA Automation Engineer Practice Exam Sandbox API",
+    "_postman_id": "qa-automation-exam-collection-v2-1",
+    "description": "Postman v2.1 collection covering Auth, Car Rental, Banking Letter of Credit, RealPage Property Management, RAG Guardrails, and MCP Tools.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:4185" },
+    { "key": "apiKey", "value": "qa-exam-key-2026" },
+    { "key": "authToken", "value": "" },
+    { "key": "bookingId", "value": "BK-1001" },
+    { "key": "lcId", "value": "LC-2026-001" }
+  ],
+  "item": [
+    {
+      "name": "01. System & Auth",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "Generate Bearer Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('authToken', json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"qa-automation\",\"apiKey\":\"{{apiKey}}\"}"
+            },
+            "url": "{{baseUrl}}/api/auth/token"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Car Rental Domain",
+      "item": [
+        {
+          "name": "List Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicles?available=true"
+          }
+        },
+        {
+          "name": "Create Booking (SAVE10 on Base Fare)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"vehicleId\":\"veh-sedan-01\",\"customerName\":\"Kavya Nair\",\"days\":5,\"includeInsurance\":true,\"promoCode\":\"SAVE10\",\"paymentMethod\":\"CARD\"}"
+            },
+            "url": "{{baseUrl}}/api/bookings"
+          }
+        },
+        {
+          "name": "Delete Booking (Bearer Required)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Banking Letter of Credit",
+      "item": [
+        {
+          "name": "List LCs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/lcs"
+          }
+        },
+        {
+          "name": "Create LC Application",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"applicantName\":\"Infosys Global Trade\",\"beneficiaryName\":\"Siemens AG\",\"currency\":\"USD\",\"amountMinor\":3200000,\"tolerancePct\":5,\"incoterm\":\"CIF\",\"expiryDate\":\"2027-10-15\",\"kycVerified\":true,\"status\":\"DRAFT\"}"
+            },
+            "url": "{{baseUrl}}/api/lcs"
+          }
+        },
+        {
+          "name": "Amend LC (Bearer Required)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"newAmountMinor\":2750000,\"reason\":\"Port surcharge update\"}"
+            },
+            "url": "{{baseUrl}}/api/lcs/{{lcId}}/amend"
+          }
+        },
+        {
+          "name": "Transition LC Status (Bearer Required)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"targetStatus\":\"UNDER_VERIFICATION\"}"
+            },
+            "url": "{{baseUrl}}/api/lcs/{{lcId}}/transition"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. RealPage Property Management",
+      "item": [
+        {
+          "name": "Search Properties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/properties?city=Noida&type=Residential"
+          }
+        },
+        {
+          "name": "List Agents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/agents"
+          }
+        },
+        {
+          "name": "Schedule Property Tour",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"propertyId\":\"PROP-101\",\"agentId\":\"AGT-01\",\"prospectName\":\"Ritika Sharma\",\"slotIso\":\"2026-12-29T10:00:00Z\"}"
+            },
+            "url": "{{baseUrl}}/api/schedules"
+          }
+        },
+        {
+          "name": "Get Lease Ledger Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/ledger"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. AI RAG & MCP",
+      "item": [
+        {
+          "name": "Query Grounded Policy RAG",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\":\"What is the cancellation refund policy if I cancel 24 hours before pickup?\"}"
+            },
+            "url": "{{baseUrl}}/api/rag/query"
+          }
+        },
+        {
+          "name": "List MCP Tools",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/mcp/tools"
+          }
+        },
+        {
+          "name": "Call MCP Tool",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"toolName\":\"get_vehicle_catalog\",\"arguments\":{\"category\":\"SUV\",\"availableOnly\":true}}"
+            },
+            "url": "{{baseUrl}}/api/mcp/call"
+          }
+        }
+      ]
+    }
+  ]
+}

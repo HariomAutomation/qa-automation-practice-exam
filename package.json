@@ -1,0 +1,48 @@
+{
+  "name": "qa-automation-engineer-practice-exam",
+  "version": "1.0.0",
+  "description": "Beginner-to-Advanced QA Automation Engineer Practice Exam, Seeded SQLite Sandbox, Multi-Domain REST/UI App, and Playwright/RAG/MCP Reference Solutions",
+  "scripts": {
+    "demo:server": "node app/server.mjs",
+    "db:reset": "node db/reset-db.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui-chromium",
+    "test:mobile": "playwright test --project=ui-mobile",
+    "test:api": "playwright test --project=api",
+    "test:ai": "playwright test --project=ai-eval",
+    "test:cross-browser": "CROSS_BROWSER=true playwright test --project=ui-firefox --project=ui-webkit",
+    "verify:db": "node scripts/verify-db.mjs",
+    "verify:java": "bash scripts/verify-java.sh",
+    "verify:ci": "node scripts/verify-ci-and-datasets.mjs",
+    "verify:all": "node scripts/verify-all.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "qa:testdata": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON solutions/src/utils/qaToolkitCli.ts testdata",
+    "qa:summary": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON solutions/src/utils/qaToolkitCli.ts summary"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "keywords": [
+    "qa-automation-engineer",
+    "playwright",
+    "typescript",
+    "page-object-model",
+    "api-testing",
+    "sql-validation",
+    "selenium-webdriver",
+    "rag-evaluation",
+    "mcp-testing",
+    "ci-cd"
+  ],
+  "author": "Hariom Prajapati",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist-pages/
+test-results/
+playwright-report/
+blob-report/
+data/*.db*
+solutions/java/**/*.class
+practice-starter/**/*.class
+.env

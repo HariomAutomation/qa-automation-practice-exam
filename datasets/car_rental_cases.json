@@ -1,0 +1,142 @@
+{
+  "validBookings": [
+    {
+      "id": "CR-DDT-01",
+      "scenario": "Sedan 3-day booking with insurance and SAVE10 promo",
+      "vehicleId": "veh-sedan-01",
+      "vehicleName": "Honda City ZX",
+      "customerName": "Aarav Sharma",
+      "days": 3,
+      "includeInsurance": true,
+      "promoCode": "SAVE10",
+      "paymentMethod": "UPI",
+      "expectedStatus": 201,
+      "expectedBaseFareInr": 6600,
+      "expectedInsuranceFeeInr": 1050,
+      "expectedDiscountInr": 660,
+      "expectedTotalInr": 6990,
+      "expectedTotalFormatted": "Rs. 6,990"
+    },
+    {
+      "id": "CR-DDT-02",
+      "scenario": "BUG-204 regression check: Sedan 5-day booking with insurance and SAVE10 on baseFare only",
+      "vehicleId": "veh-sedan-01",
+      "vehicleName": "Honda City ZX",
+      "customerName": "Kavya Nair",
+      "days": 5,
+      "includeInsurance": true,
+      "promoCode": "SAVE10",
+      "paymentMethod": "CARD",
+      "expectedStatus": 201,
+      "expectedBaseFareInr": 11000,
+      "expectedInsuranceFeeInr": 1750,
+      "expectedDiscountInr": 1100,
+      "expectedTotalInr": 11650,
+      "expectedTotalFormatted": "Rs. 11,650"
+    },
+    {
+      "id": "CR-DDT-03",
+      "scenario": "EV 2-day booking without insurance or promo",
+      "vehicleId": "veh-ev-03",
+      "vehicleName": "Tata Nexon EV Max",
+      "customerName": "Neha Verma",
+      "days": 2,
+      "includeInsurance": false,
+      "promoCode": "",
+      "paymentMethod": "CARD",
+      "expectedStatus": 201,
+      "expectedBaseFareInr": 5600,
+      "expectedInsuranceFeeInr": 0,
+      "expectedDiscountInr": 0,
+      "expectedTotalInr": 5600,
+      "expectedTotalFormatted": "Rs. 5,600"
+    },
+    {
+      "id": "CR-DDT-04",
+      "scenario": "SUV 4-day booking with insurance and lowercase save10 promo",
+      "vehicleId": "veh-suv-02",
+      "vehicleName": "Mahindra XUV700",
+      "customerName": "Rohan Gupta",
+      "days": 4,
+      "includeInsurance": true,
+      "promoCode": "save10",
+      "paymentMethod": "CORP_GST",
+      "expectedStatus": 201,
+      "expectedBaseFareInr": 14400,
+      "expectedInsuranceFeeInr": 1400,
+      "expectedDiscountInr": 1440,
+      "expectedTotalInr": 14360,
+      "expectedTotalFormatted": "Rs. 14,360"
+    }
+  ],
+  "boundaryBookings": [
+    {
+      "id": "CR-BND-01",
+      "scenario": "Minimum 1-day rental boundary without insurance",
+      "vehicleId": "veh-sedan-01",
+      "customerName": "Diya Patel",
+      "days": 1,
+      "includeInsurance": false,
+      "promoCode": "",
+      "expectedStatus": 201,
+      "expectedTotalInr": 2200
+    },
+    {
+      "id": "CR-BND-02",
+      "scenario": "Maximum 30-day rental boundary with insurance and SAVE10",
+      "vehicleId": "veh-ev-03",
+      "customerName": "Siddharth Rao",
+      "days": 30,
+      "includeInsurance": true,
+      "promoCode": "SAVE10",
+      "expectedStatus": 201,
+      "expectedTotalInr": 86100
+    }
+  ],
+  "negativeBookings": [
+    {
+      "id": "CR-NEG-01",
+      "scenario": "Maintenance vehicle booking rejected with 409 Conflict",
+      "vehicleId": "veh-maint-04",
+      "customerName": "Ishaan Mehta",
+      "days": 2,
+      "includeInsurance": true,
+      "promoCode": "",
+      "expectedStatus": 409,
+      "expectedErrorContains": "maintenance"
+    },
+    {
+      "id": "CR-NEG-02",
+      "scenario": "Zero rental days rejected with 400 Bad Request",
+      "vehicleId": "veh-sedan-01",
+      "customerName": "Ishaan Mehta",
+      "days": 0,
+      "includeInsurance": false,
+      "promoCode": "",
+      "expectedStatus": 400,
+      "expectedErrorContains": "between 1 and 30"
+    },
+    {
+      "id": "CR-NEG-03",
+      "scenario": "Exceeding 30 rental days rejected with 400 Bad Request",
+      "vehicleId": "veh-sedan-01",
+      "customerName": "Ishaan Mehta",
+      "days": 31,
+      "includeInsurance": false,
+      "promoCode": "",
+      "expectedStatus": 400,
+      "expectedErrorContains": "between 1 and 30"
+    },
+    {
+      "id": "CR-NEG-04",
+      "scenario": "Short customer name rejected with 400 Bad Request",
+      "vehicleId": "veh-sedan-01",
+      "customerName": "A",
+      "days": 2,
+      "includeInsurance": false,
+      "promoCode": "",
+      "expectedStatus": 400,
+      "expectedErrorContains": "at least 2 characters"
+    }
+  ]
+}
