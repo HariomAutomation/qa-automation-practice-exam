@@ -97,6 +97,7 @@ test.describe('Static GitHub Pages Exam Portal Verification (dist-pages/)', () =
     await page.setViewportSize({ width: 1366, height: 820 });
     await page.goto(portalUrl);
 
+    await expect(page.locator('#app-loading')).toBeHidden();
     await expect(page.getByTestId('theory-progress-badge')).toHaveText('0 / 45 Scored');
     await expect(page.getByTestId('header-score-pill')).toContainText('0 / 210 pts (0%)');
 
@@ -156,6 +157,7 @@ test.describe('Static GitHub Pages Exam Portal Verification (dist-pages/)', () =
 
     // Scorecard & Reload Persistence
     await page.getByTestId('nav-scorecard').click();
+    await expect(page.getByTestId('reset-confirm-bar')).toBeHidden();
     await expect(page.getByTestId('scorecard-summary-grid')).toContainText('7 / 210');
     await page.getByTestId('coverage-search-input').fill('EC-13');
     await expect(page.getByTestId('edge-case-table-wrap')).toContainText('Bearer token auth chaining');
