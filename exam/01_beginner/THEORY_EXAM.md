@@ -7,7 +7,7 @@
 ---
 
 ### `BEG-T-01` — QA Automation Engineer Role, Career Scope & Testing Types
-Explain the difference between **Smoke**, **Sanity**, **Regression**, and **End-to-End (E2E)** testing in the context of a **QA Automation Engineer** maintaining an enterprise suite (such as the **80+ Car Rental workflows** at Enixo, enterprise web sprints at Capgemini, and SLA-driven transaction controls from Accenture). Why can't a team rely solely on manual regression as sprint velocity increases?
+Explain the difference between **Smoke**, **Sanity**, **Regression**, and **End-to-End (E2E)** testing in the context of a **QA Automation Engineer** maintaining an enterprise suite (such as the **80+ Car Rental workflows** at Newgen Technomate, enterprise web sprints at Capgemini, and SLA-driven transaction controls from Accenture). Why can't a team rely solely on manual regression as sprint velocity increases?
 
 ### `BEG-T-02` — SDLC vs. STLC & Entry / Exit Criteria
 Compare **SDLC** and **STLC**. Then list concrete **Entry Criteria** and **Exit Criteria** for a release gate, referencing how our DriveFlow / QA Sandbox Sprint Test Plan defines release readiness (`npm run typecheck`, `/api/health`, Playwright CI projects, and defect severity thresholds).

@@ -5,7 +5,7 @@
 ## Part 1: Theory Exam Answer Key (`BEG-T-01` .. `BEG-T-15`)
 
 ### `BEG-T-01` — Role, Career Scope & Testing Types
-- **Grounded Profile:** Hariom Prajapati — **QA Automation Engineer** with **5+ years of Software QA experience** (within **6.5+ years of total IT & operations experience** across **Enixo Corporate Solutions** Dec 2022–Present, **Capgemini** Oct 2021–Dec 2022, and **Accenture** Nov 2017–Sep 2019; B.Com DU 2016).
+- **Grounded Profile:** Hariom Prajapati — **QA Automation Engineer** with **5+ years of Software QA experience** (within **6.5+ years of total IT & operations experience** across **Newgen Technomate** Dec 2022–Present, **Capgemini** Oct 2021–Dec 2022, and **Accenture** Nov 2017–Sep 2019; B.Com DU 2016).
 - **Testing Types:**
   - **Smoke Testing:** Shallow, wide check verifying critical paths/health after a build (`GET /api/health` 200, app loads 4 vehicle cards) to decide if the build is testable.
   - **Sanity Testing:** Focused verification of a specific fix or changed module (e.g., re-testing `SAVE10` discount calculation after fixing `BUG-204`).

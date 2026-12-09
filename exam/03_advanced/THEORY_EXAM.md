@@ -50,9 +50,9 @@ Inspect `qaToolkit.ts`:
 
 ### `ADV-T-09` — Enterprise QA Architecture & Impact Metrics Storytelling
 Connect technical architecture to measurable engineering outcomes grounded in the resume & portfolio:
-- **Car Rental (Enixo):** **80+ E2E workflows** automated from scratch -> **65% regression time reduction**.
-- **Federal Bank LC (Enixo):** Risk-based automation + shift-left design reviews -> **50% manual regression reduction**.
-- **RealPage (Enixo):** **200+ TestLink/BDD scenarios**, `390x844` mobile & RAG/MCP workflows.
+- **Car Rental (Newgen Technomate):** **80+ E2E workflows** automated from scratch -> **65% regression time reduction**.
+- **Federal Bank LC (Newgen Technomate):** Risk-based automation + shift-left design reviews -> **50% manual regression reduction**.
+- **RealPage (Newgen Technomate):** **200+ TestLink/BDD scenarios**, `390x844` mobile & RAG/MCP workflows.
 - **Capgemini & Accenture Foundations:** Agile JIRA triage, SQL verification, and strict compliance SLA controls.
 Explain how a **QA Automation Engineer** measures, defends, and sustains those percentages without sacrificing defect detection quality.
 
